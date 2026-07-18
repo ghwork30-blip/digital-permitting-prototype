@@ -1,0 +1,329 @@
+{
+  "id": "demo-nl-information-quality-2026",
+  "title": "Demonstration Dutch Building-Permit Information-Quality Pack",
+  "version": "2.0.0",
+  "jurisdiction": "Netherlands (demonstration only)",
+  "effective_from": "2026-01-01",
+  "effective_to": null,
+  "publisher": "Portfolio research prototype",
+  "source_type": "illustrative",
+  "source_reference": "No statutory authority; architecture demonstration only.",
+  "disclaimer": "These are illustrative information-quality rules and are not official Dutch building regulations or legal determinations.",
+  "services": {
+    "geometry": {
+      "title": "Geometry and spatial consistency",
+      "version": "2.0",
+      "rules": [
+        {
+          "code": "GEO-001",
+          "title": "Low average storey height",
+          "predicate": "average_storey_height_min",
+          "threshold": 2.2,
+          "severity": "warning",
+          "field": "building.height_m",
+          "message": "Average storey height is below {threshold} m.",
+          "recommendation": "Verify total height, storey count, and measurement reference."
+        },
+        {
+          "code": "GEO-002",
+          "title": "High average storey height",
+          "predicate": "average_storey_height_max",
+          "threshold": 6.0,
+          "severity": "warning",
+          "field": "building.height_m",
+          "message": "Average storey height exceeds {threshold} m.",
+          "recommendation": "Verify double-height spaces and the declared storey count."
+        },
+        {
+          "code": "GEO-003",
+          "title": "Footprint area missing",
+          "predicate": "required",
+          "field": "building.footprint_area_m2",
+          "severity": "warning",
+          "message": "Building footprint area has not been supplied.",
+          "recommendation": "Add footprint area or derive it from the BIM model."
+        },
+        {
+          "code": "GEO-004",
+          "title": "Area and storey relationship requires review",
+          "predicate": "gross_footprint_storey_consistency",
+          "severity": "warning",
+          "field": "building.gross_floor_area_m2",
+          "allowance": 1.5,
+          "message": "Gross floor area is high relative to footprint and storey count.",
+          "recommendation": "Review gross area, footprint area, and included levels."
+        },
+        {
+          "code": "GEO-005",
+          "title": "Residential unit count missing",
+          "predicate": "residential_units_positive",
+          "severity": "warning",
+          "field": "building.residential_units",
+          "message": "Residential use is declared but the unit count is zero.",
+          "recommendation": "Enter the number of residential units."
+        },
+        {
+          "code": "GEO-006",
+          "title": "Low floor area per storey",
+          "predicate": "gross_area_per_storey_min",
+          "threshold": 20,
+          "severity": "warning",
+          "field": "building.gross_floor_area_m2",
+          "message": "Gross floor area per storey is below {threshold} m2.",
+          "recommendation": "Review floor-area units and the number of storeys."
+        },
+        {
+          "code": "GEO-007",
+          "title": "Construction year missing",
+          "predicate": "required",
+          "field": "building.construction_year",
+          "severity": "warning",
+          "message": "Construction year has not been supplied.",
+          "recommendation": "Add the construction year or identify the source record."
+        }
+      ]
+    },
+    "energy": {
+      "title": "Energy information completeness",
+      "version": "2.0",
+      "rules": [
+        {
+          "code": "ENE-001",
+          "title": "Wall U-value missing",
+          "predicate": "required",
+          "field": "building.envelope.wall_u_value_w_m2k",
+          "severity": "fail",
+          "message": "Wall thermal-transmittance information is missing.",
+          "recommendation": "Provide the proposed wall U-value and calculation reference."
+        },
+        {
+          "code": "ENE-002",
+          "title": "Roof U-value missing",
+          "predicate": "required",
+          "field": "building.envelope.roof_u_value_w_m2k",
+          "severity": "fail",
+          "message": "Roof thermal-transmittance information is missing.",
+          "recommendation": "Provide the proposed roof U-value and calculation reference."
+        },
+        {
+          "code": "ENE-003",
+          "title": "Window U-value missing",
+          "predicate": "required",
+          "field": "building.envelope.window_u_value_w_m2k",
+          "severity": "fail",
+          "message": "Window thermal-transmittance information is missing.",
+          "recommendation": "Provide the proposed window U-value."
+        },
+        {
+          "code": "ENE-004",
+          "title": "Glazing ratio missing",
+          "predicate": "required",
+          "field": "building.envelope.glazing_ratio_percent",
+          "severity": "warning",
+          "message": "The glazing ratio has not been supplied.",
+          "recommendation": "Add the ratio or derive it from fa\u00e7ade geometry."
+        },
+        {
+          "code": "ENE-005",
+          "title": "Heating-system description missing",
+          "predicate": "required",
+          "field": "building.energy_systems.heating_system",
+          "severity": "fail",
+          "message": "Heating-system information is missing.",
+          "recommendation": "Describe the main heating generation and distribution system."
+        },
+        {
+          "code": "ENE-006",
+          "title": "Primary-energy indicator missing",
+          "predicate": "required",
+          "field": "building.energy_systems.estimated_primary_energy_kwh_m2_year",
+          "severity": "warning",
+          "message": "The estimated primary-energy indicator has not been supplied.",
+          "recommendation": "Add the calculated indicator and calculation method."
+        },
+        {
+          "code": "ENE-007",
+          "title": "Ventilation-system description missing",
+          "predicate": "required",
+          "field": "building.energy_systems.ventilation_system",
+          "severity": "warning",
+          "message": "Ventilation-system information is missing.",
+          "recommendation": "Describe the proposed natural or mechanical ventilation system."
+        }
+      ]
+    },
+    "fire_safety": {
+      "title": "Fire-safety information completeness",
+      "version": "2.0",
+      "rules": [
+        {
+          "code": "FIR-001",
+          "title": "Occupancy class missing",
+          "predicate": "required",
+          "field": "building.fire_safety.occupancy_class",
+          "severity": "fail",
+          "message": "The fire-safety occupancy classification is missing.",
+          "recommendation": "Provide the occupancy classification and basis."
+        },
+        {
+          "code": "FIR-002",
+          "title": "Evacuation routes missing",
+          "predicate": "numeric_min",
+          "field": "building.fire_safety.evacuation_routes",
+          "threshold": 1,
+          "severity": "fail",
+          "message": "At least {threshold} evacuation route must be described.",
+          "recommendation": "Identify the proposed evacuation routes."
+        },
+        {
+          "code": "FIR-003",
+          "title": "Fire-compartment information missing",
+          "predicate": "required",
+          "field": "building.fire_safety.fire_compartments",
+          "severity": "warning",
+          "message": "Fire-compartment information is missing.",
+          "recommendation": "Add the number of compartments and drawing references."
+        },
+        {
+          "code": "FIR-004",
+          "title": "Detection-system information missing",
+          "predicate": "required",
+          "field": "building.fire_safety.detection_system",
+          "severity": "warning",
+          "message": "Fire-detection-system information is missing.",
+          "recommendation": "State whether a detection system is proposed."
+        },
+        {
+          "code": "FIR-005",
+          "title": "Sprinkler information missing",
+          "predicate": "required_if_numeric_gt",
+          "field": "building.fire_safety.sprinkler_system",
+          "condition_field": "building.height_m",
+          "condition_threshold": 20,
+          "severity": "warning",
+          "message": "Sprinkler information is missing for a building above 20 m.",
+          "recommendation": "State whether a sprinkler system is proposed."
+        },
+        {
+          "code": "FIR-006",
+          "title": "Evacuation provision requires review",
+          "predicate": "residential_large_min_routes",
+          "unit_threshold": 20,
+          "route_threshold": 2,
+          "field": "building.fire_safety.evacuation_routes",
+          "severity": "warning",
+          "message": "A large residential submission reports fewer than {route_threshold} routes.",
+          "recommendation": "Review the evacuation strategy with the fire-safety professional."
+        },
+        {
+          "code": "FIR-007",
+          "title": "Fire-safety strategy document missing",
+          "predicate": "document_keyword_if_service",
+          "service": "fire_safety",
+          "keywords": [
+            "fire",
+            "brand",
+            "evacuation"
+          ],
+          "field": "documents",
+          "severity": "warning",
+          "message": "No identifiable fire-safety strategy document is registered.",
+          "recommendation": "Register the fire-safety strategy or report."
+        }
+      ]
+    },
+    "documents": {
+      "title": "Document package and exchange metadata",
+      "version": "2.0",
+      "rules": [
+        {
+          "code": "DOC-001",
+          "title": "Document package is empty",
+          "predicate": "list_nonempty",
+          "field": "documents",
+          "severity": "fail",
+          "message": "No submitted documents are registered.",
+          "recommendation": "Register the BIM model, reports, and drawings."
+        },
+        {
+          "code": "DOC-002",
+          "title": "OpenBIM model not registered",
+          "predicate": "document_type_present",
+          "document_type": "IFC",
+          "field": "documents",
+          "severity": "warning",
+          "message": "No IFC document is listed.",
+          "recommendation": "Add an IFC model or explain the alternative structured format."
+        },
+        {
+          "code": "DOC-003",
+          "title": "Energy report not identifiable",
+          "predicate": "document_keyword_if_service",
+          "service": "energy",
+          "keywords": [
+            "energy",
+            "epc",
+            "ape"
+          ],
+          "field": "documents",
+          "severity": "warning",
+          "message": "No identifiable energy report is registered.",
+          "recommendation": "Register the energy report using a clear name and reference."
+        },
+        {
+          "code": "DOC-004",
+          "title": "Fire-safety report not identifiable",
+          "predicate": "document_keyword_if_service",
+          "service": "fire_safety",
+          "keywords": [
+            "fire",
+            "brand",
+            "evacuation"
+          ],
+          "field": "documents",
+          "severity": "warning",
+          "message": "No identifiable fire-safety report is registered.",
+          "recommendation": "Register the fire-safety strategy or report."
+        },
+        {
+          "code": "DOC-005",
+          "title": "Unrecognised document type",
+          "predicate": "document_types_supported",
+          "supported": [
+            "IFC",
+            "PDF",
+            "JSON",
+            "XML",
+            "DWG",
+            "DXF",
+            "CSV"
+          ],
+          "field": "documents.document_type",
+          "severity": "warning",
+          "message": "One or more document types are outside the exchange registry: {details}.",
+          "recommendation": "Use a documented format or extend the registry."
+        },
+        {
+          "code": "DOC-006",
+          "title": "Document issuer missing",
+          "predicate": "document_attribute_required",
+          "attribute": "issued_by",
+          "field": "documents.issued_by",
+          "severity": "warning",
+          "message": "One or more documents have no recorded issuer.",
+          "recommendation": "Record the organisation responsible for each document."
+        },
+        {
+          "code": "DOC-007",
+          "title": "Document version missing",
+          "predicate": "document_attribute_required",
+          "attribute": "version",
+          "field": "documents.version",
+          "severity": "warning",
+          "message": "One or more documents have no version identifier.",
+          "recommendation": "Assign a version to every submitted document."
+        }
+      ]
+    }
+  }
+}

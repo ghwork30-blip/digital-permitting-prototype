@@ -1,0 +1,40 @@
+@prefix permit: <https://example.org/permit#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+permit:PermitSubmission a rdfs:Class .
+permit:Building a rdfs:Class .
+permit:Applicant a rdfs:Class .
+permit:Document a rdfs:Class .
+permit:ComplianceService a rdfs:Class .
+permit:Finding a rdfs:Class .
+
+permit:hasBuilding a rdf:Property ;
+    rdfs:domain permit:PermitSubmission ;
+    rdfs:range permit:Building .
+
+permit:hasDocument a rdf:Property ;
+    rdfs:domain permit:PermitSubmission ;
+    rdfs:range permit:Document .
+
+permit:grossFloorArea a rdf:Property ;
+    rdfs:domain permit:Building ;
+    rdfs:range xsd:decimal .
+
+permit:conditionedFloorArea a rdf:Property ;
+    rdfs:domain permit:Building ;
+    rdfs:range xsd:decimal .
+
+permit:buildingHeight a rdf:Property ;
+    rdfs:domain permit:Building ;
+    rdfs:range xsd:decimal .
+
+permit:storeys a rdf:Property ;
+    rdfs:domain permit:Building ;
+    rdfs:range xsd:integer .
+
+permit:GeometryService a permit:ComplianceService .
+permit:EnergyInformationService a permit:ComplianceService .
+permit:FireSafetyInformationService a permit:ComplianceService .
+permit:DocumentExchangeService a permit:ComplianceService .

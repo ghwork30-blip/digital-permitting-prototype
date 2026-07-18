@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Applicant
+    participant Interface
+    participant Validator
+    participant Orchestrator
+    participant Providers
+    participant Municipality
+
+    Applicant->>Interface: Submit versioned permit information
+    Interface->>Validator: Validate types and relationships
+    Validator-->>Interface: Accepted or structured errors
+    Interface->>Orchestrator: Route requested services
+    Orchestrator->>Providers: Send shared submission contract
+    Providers-->>Orchestrator: Versioned standardised findings
+    Orchestrator-->>Interface: Score, audit trail and report
+    Interface-->>Municipality: Traceable decision-support output

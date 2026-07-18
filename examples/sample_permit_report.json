@@ -1,0 +1,159 @@
+{
+  "report_version": "1.0",
+  "project_id": "OIVA-DEMO-001",
+  "submission_title": "Residential renovation permit demonstration",
+  "submission_schema_version": "1.1",
+  "submission_sha256": "0062afe14804cb9334470ef925d3565b7ca98ee15cadb5e79f5b1c36d9a59316",
+  "generated_at_utc": "2026-07-18T15:28:22.234735+00:00",
+  "overall_status": "pass",
+  "prototype_readiness_score": 100,
+  "information_completeness_score": 100,
+  "missing_information_paths": [],
+  "rule_pack": {
+    "id": "demo-nl-information-quality-2026",
+    "title": "Demonstration Dutch Building-Permit Information-Quality Pack",
+    "version": "2.0.0",
+    "jurisdiction": "Netherlands (demonstration only)",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "publisher": "Portfolio research prototype",
+    "source_type": "illustrative",
+    "source_reference": "No statutory authority; architecture demonstration only.",
+    "disclaimer": "These are illustrative information-quality rules and are not official Dutch building regulations or legal determinations."
+  },
+  "services_requested": [
+    "geometry",
+    "energy",
+    "fire_safety",
+    "documents"
+  ],
+  "summary": {
+    "services_executed": 4,
+    "checks_executed": 28,
+    "findings": 0,
+    "failures": 0,
+    "warnings": 0
+  },
+  "service_results": [
+    {
+      "service": "geometry",
+      "title": "Geometry and spatial consistency",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "pass",
+      "checks_executed": 7,
+      "duration_ms": 0.137,
+      "findings": []
+    },
+    {
+      "service": "energy",
+      "title": "Energy information completeness",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "pass",
+      "checks_executed": 7,
+      "duration_ms": 0.063,
+      "findings": []
+    },
+    {
+      "service": "fire_safety",
+      "title": "Fire-safety information completeness",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "pass",
+      "checks_executed": 7,
+      "duration_ms": 0.071,
+      "findings": []
+    },
+    {
+      "service": "documents",
+      "title": "Document package and exchange metadata",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "pass",
+      "checks_executed": 7,
+      "duration_ms": 0.077,
+      "findings": []
+    }
+  ],
+  "recommendations": [],
+  "audit_chain": [
+    {
+      "sequence": 1,
+      "timestamp_utc": "2026-07-18T15:28:22.235427+00:00",
+      "stage": "submission_validation",
+      "status": "completed",
+      "actor": "common-information-model",
+      "detail": "Submission accepted by the strict versioned Pydantic model.",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "20db7f0f85ef2c227c421152bbfc337e4b69a27f76a1d114eb294f97a225770e"
+    },
+    {
+      "sequence": 2,
+      "timestamp_utc": "2026-07-18T15:28:22.235509+00:00",
+      "stage": "rule_pack_resolution",
+      "status": "completed",
+      "actor": "rule-pack-registry",
+      "detail": "Resolved demo-nl-information-quality-2026 version 2.0.0.",
+      "previous_hash": "20db7f0f85ef2c227c421152bbfc337e4b69a27f76a1d114eb294f97a225770e",
+      "event_hash": "8503a0367b236c044f059d09a75724b0b222bb81febe7f0478d87f4bb3d067f8"
+    },
+    {
+      "sequence": 3,
+      "timestamp_utc": "2026-07-18T15:28:22.235523+00:00",
+      "stage": "service:geometry",
+      "status": "pass",
+      "actor": "geometry-provider",
+      "detail": "7 configuration-driven checks executed by Geometry and spatial consistency v2.0.",
+      "previous_hash": "8503a0367b236c044f059d09a75724b0b222bb81febe7f0478d87f4bb3d067f8",
+      "event_hash": "e6edab4c475e238a580bdc80981837b88fe2f8ef73629a3729ead0d45ddee136"
+    },
+    {
+      "sequence": 4,
+      "timestamp_utc": "2026-07-18T15:28:22.235533+00:00",
+      "stage": "service:energy",
+      "status": "pass",
+      "actor": "energy-provider",
+      "detail": "7 configuration-driven checks executed by Energy information completeness v2.0.",
+      "previous_hash": "e6edab4c475e238a580bdc80981837b88fe2f8ef73629a3729ead0d45ddee136",
+      "event_hash": "e2c0eaea3571f172b2610e49d679f3c9d47715f666b035a2dda74bd4d8692714"
+    },
+    {
+      "sequence": 5,
+      "timestamp_utc": "2026-07-18T15:28:22.235540+00:00",
+      "stage": "service:fire_safety",
+      "status": "pass",
+      "actor": "fire_safety-provider",
+      "detail": "7 configuration-driven checks executed by Fire-safety information completeness v2.0.",
+      "previous_hash": "e2c0eaea3571f172b2610e49d679f3c9d47715f666b035a2dda74bd4d8692714",
+      "event_hash": "d4f64bd6de0bb180cf5a6d0623504355fe0a9e4d604d2d2248babe1d97a7297b"
+    },
+    {
+      "sequence": 6,
+      "timestamp_utc": "2026-07-18T15:28:22.235548+00:00",
+      "stage": "service:documents",
+      "status": "pass",
+      "actor": "documents-provider",
+      "detail": "7 configuration-driven checks executed by Document package and exchange metadata v2.0.",
+      "previous_hash": "d4f64bd6de0bb180cf5a6d0623504355fe0a9e4d604d2d2248babe1d97a7297b",
+      "event_hash": "7c022970085ebf148db4f56f0f65221dba7d146bca302b408b1eff14ddf2bca5"
+    },
+    {
+      "sequence": 7,
+      "timestamp_utc": "2026-07-18T15:28:22.235556+00:00",
+      "stage": "aggregation",
+      "status": "completed",
+      "actor": "results-aggregator",
+      "detail": "Service findings, provenance, scores, and recommendations were consolidated.",
+      "previous_hash": "7c022970085ebf148db4f56f0f65221dba7d146bca302b408b1eff14ddf2bca5",
+      "event_hash": "c537cd6e26351cfe292f36240396b115d4d2aa03c7ec45d7e2f1d2792670401c"
+    }
+  ],
+  "audit_chain_verified": true,
+  "scoring_note": "Illustrative metric: 100 minus 12 points per failure and 4 points per warning.",
+  "disclaimer": "These are illustrative information-quality rules and are not official Dutch building regulations or legal determinations."
+}

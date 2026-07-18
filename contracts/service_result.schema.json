@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/ServiceStatus"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "recommendation": {
+          "title": "Recommendation",
+          "type": "string"
+        },
+        "rule_type": {
+          "title": "Rule Type",
+          "type": "string"
+        },
+        "rule_pack_id": {
+          "title": "Rule Pack Id",
+          "type": "string"
+        },
+        "rule_pack_version": {
+          "title": "Rule Pack Version",
+          "type": "string"
+        },
+        "source_reference": {
+          "title": "Source Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "severity",
+        "message",
+        "field",
+        "recommendation",
+        "rule_type",
+        "rule_pack_id",
+        "rule_pack_version",
+        "source_reference"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "ServiceStatus": {
+      "enum": [
+        "pass",
+        "warning",
+        "fail"
+      ],
+      "title": "ServiceStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "service": {
+      "title": "Service",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "service_version": {
+      "title": "Service Version",
+      "type": "string"
+    },
+    "rule_pack_id": {
+      "title": "Rule Pack Id",
+      "type": "string"
+    },
+    "rule_pack_version": {
+      "title": "Rule Pack Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ServiceStatus"
+    },
+    "checks_executed": {
+      "minimum": 0,
+      "title": "Checks Executed",
+      "type": "integer"
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "number"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "service",
+    "title",
+    "service_version",
+    "rule_pack_id",
+    "rule_pack_version",
+    "status",
+    "checks_executed",
+    "duration_ms",
+    "findings"
+  ],
+  "title": "ServiceResult",
+  "type": "object"
+}

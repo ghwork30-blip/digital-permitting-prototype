@@ -1,0 +1,14 @@
+flowchart TB
+    UI[Streamlit / API / CLI] --> V[Strict Common Model Validator]
+    V --> O[Workflow Orchestrator]
+    O --> R[Versioned Service Registry]
+    R --> G[Geometry Service]
+    R --> E[Energy Service]
+    R --> F[Fire-Safety Service]
+    R --> D[Document Service]
+    G --> A[Result Aggregator]
+    E --> A
+    F --> A
+    D --> A
+    A --> H[Submission Hash + Audit Trail]
+    A --> OUT[JSON / Markdown Municipal Report]

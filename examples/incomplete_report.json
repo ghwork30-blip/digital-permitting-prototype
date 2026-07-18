@@ -1,0 +1,544 @@
+{
+  "report_version": "1.0",
+  "project_id": "OIVA-DEMO-002",
+  "submission_title": "Incomplete residential submission",
+  "submission_schema_version": "1.1",
+  "submission_sha256": "d20101f376c87b2db87562b58fbd908c90ad824cc1b97f6b29adedd37acf90d6",
+  "generated_at_utc": "2026-07-18T15:28:22.237303+00:00",
+  "overall_status": "fail",
+  "prototype_readiness_score": 0,
+  "information_completeness_score": 0,
+  "missing_information_paths": [
+    "location.parcel_id",
+    "location.latitude",
+    "location.longitude",
+    "building.footprint_area_m2",
+    "building.construction_year",
+    "building.envelope.wall_u_value_w_m2k",
+    "building.envelope.roof_u_value_w_m2k",
+    "building.envelope.window_u_value_w_m2k",
+    "building.envelope.glazing_ratio_percent",
+    "building.energy_systems.heating_system",
+    "building.energy_systems.ventilation_system",
+    "building.energy_systems.estimated_primary_energy_kwh_m2_year",
+    "building.fire_safety.occupancy_class",
+    "building.fire_safety.evacuation_routes",
+    "building.fire_safety.fire_compartments",
+    "building.fire_safety.detection_system",
+    "building.fire_safety.sprinkler_system",
+    "documents"
+  ],
+  "rule_pack": {
+    "id": "demo-nl-information-quality-2026",
+    "title": "Demonstration Dutch Building-Permit Information-Quality Pack",
+    "version": "2.0.0",
+    "jurisdiction": "Netherlands (demonstration only)",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "publisher": "Portfolio research prototype",
+    "source_type": "illustrative",
+    "source_reference": "No statutory authority; architecture demonstration only.",
+    "disclaimer": "These are illustrative information-quality rules and are not official Dutch building regulations or legal determinations."
+  },
+  "services_requested": [
+    "geometry",
+    "energy",
+    "fire_safety",
+    "documents"
+  ],
+  "summary": {
+    "services_executed": 4,
+    "checks_executed": 28,
+    "findings": 19,
+    "failures": 7,
+    "warnings": 12
+  },
+  "service_results": [
+    {
+      "service": "geometry",
+      "title": "Geometry and spatial consistency",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "warning",
+      "checks_executed": 7,
+      "duration_ms": 0.086,
+      "findings": [
+        {
+          "code": "GEO-003",
+          "title": "Footprint area missing",
+          "severity": "warning",
+          "message": "Building footprint area has not been supplied.",
+          "field": "building.footprint_area_m2",
+          "recommendation": "Add footprint area or derive it from the BIM model.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "GEO-007",
+          "title": "Construction year missing",
+          "severity": "warning",
+          "message": "Construction year has not been supplied.",
+          "field": "building.construction_year",
+          "recommendation": "Add the construction year or identify the source record.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        }
+      ]
+    },
+    {
+      "service": "energy",
+      "title": "Energy information completeness",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "fail",
+      "checks_executed": 7,
+      "duration_ms": 0.07,
+      "findings": [
+        {
+          "code": "ENE-001",
+          "title": "Wall U-value missing",
+          "severity": "fail",
+          "message": "Wall thermal-transmittance information is missing.",
+          "field": "building.envelope.wall_u_value_w_m2k",
+          "recommendation": "Provide the proposed wall U-value and calculation reference.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "ENE-002",
+          "title": "Roof U-value missing",
+          "severity": "fail",
+          "message": "Roof thermal-transmittance information is missing.",
+          "field": "building.envelope.roof_u_value_w_m2k",
+          "recommendation": "Provide the proposed roof U-value and calculation reference.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "ENE-003",
+          "title": "Window U-value missing",
+          "severity": "fail",
+          "message": "Window thermal-transmittance information is missing.",
+          "field": "building.envelope.window_u_value_w_m2k",
+          "recommendation": "Provide the proposed window U-value.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "ENE-004",
+          "title": "Glazing ratio missing",
+          "severity": "warning",
+          "message": "The glazing ratio has not been supplied.",
+          "field": "building.envelope.glazing_ratio_percent",
+          "recommendation": "Add the ratio or derive it from façade geometry.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "ENE-005",
+          "title": "Heating-system description missing",
+          "severity": "fail",
+          "message": "Heating-system information is missing.",
+          "field": "building.energy_systems.heating_system",
+          "recommendation": "Describe the main heating generation and distribution system.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "ENE-006",
+          "title": "Primary-energy indicator missing",
+          "severity": "warning",
+          "message": "The estimated primary-energy indicator has not been supplied.",
+          "field": "building.energy_systems.estimated_primary_energy_kwh_m2_year",
+          "recommendation": "Add the calculated indicator and calculation method.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "ENE-007",
+          "title": "Ventilation-system description missing",
+          "severity": "warning",
+          "message": "Ventilation-system information is missing.",
+          "field": "building.energy_systems.ventilation_system",
+          "recommendation": "Describe the proposed natural or mechanical ventilation system.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        }
+      ]
+    },
+    {
+      "service": "fire_safety",
+      "title": "Fire-safety information completeness",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "fail",
+      "checks_executed": 7,
+      "duration_ms": 0.072,
+      "findings": [
+        {
+          "code": "FIR-001",
+          "title": "Occupancy class missing",
+          "severity": "fail",
+          "message": "The fire-safety occupancy classification is missing.",
+          "field": "building.fire_safety.occupancy_class",
+          "recommendation": "Provide the occupancy classification and basis.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "FIR-002",
+          "title": "Evacuation routes missing",
+          "severity": "fail",
+          "message": "At least 1 evacuation route must be described.",
+          "field": "building.fire_safety.evacuation_routes",
+          "recommendation": "Identify the proposed evacuation routes.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "FIR-003",
+          "title": "Fire-compartment information missing",
+          "severity": "warning",
+          "message": "Fire-compartment information is missing.",
+          "field": "building.fire_safety.fire_compartments",
+          "recommendation": "Add the number of compartments and drawing references.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "FIR-004",
+          "title": "Detection-system information missing",
+          "severity": "warning",
+          "message": "Fire-detection-system information is missing.",
+          "field": "building.fire_safety.detection_system",
+          "recommendation": "State whether a detection system is proposed.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "FIR-006",
+          "title": "Evacuation provision requires review",
+          "severity": "warning",
+          "message": "A large residential submission reports fewer than 2 routes.",
+          "field": "building.fire_safety.evacuation_routes",
+          "recommendation": "Review the evacuation strategy with the fire-safety professional.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "FIR-007",
+          "title": "Fire-safety strategy document missing",
+          "severity": "warning",
+          "message": "No identifiable fire-safety strategy document is registered.",
+          "field": "documents",
+          "recommendation": "Register the fire-safety strategy or report.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        }
+      ]
+    },
+    {
+      "service": "documents",
+      "title": "Document package and exchange metadata",
+      "service_version": "2.0",
+      "rule_pack_id": "demo-nl-information-quality-2026",
+      "rule_pack_version": "2.0.0",
+      "status": "fail",
+      "checks_executed": 7,
+      "duration_ms": 0.077,
+      "findings": [
+        {
+          "code": "DOC-001",
+          "title": "Document package is empty",
+          "severity": "fail",
+          "message": "No submitted documents are registered.",
+          "field": "documents",
+          "recommendation": "Register the BIM model, reports, and drawings.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "DOC-002",
+          "title": "OpenBIM model not registered",
+          "severity": "warning",
+          "message": "No IFC document is listed.",
+          "field": "documents",
+          "recommendation": "Add an IFC model or explain the alternative structured format.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "DOC-003",
+          "title": "Energy report not identifiable",
+          "severity": "warning",
+          "message": "No identifiable energy report is registered.",
+          "field": "documents",
+          "recommendation": "Register the energy report using a clear name and reference.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        },
+        {
+          "code": "DOC-004",
+          "title": "Fire-safety report not identifiable",
+          "severity": "warning",
+          "message": "No identifiable fire-safety report is registered.",
+          "field": "documents",
+          "recommendation": "Register the fire-safety strategy or report.",
+          "rule_type": "illustrative",
+          "rule_pack_id": "demo-nl-information-quality-2026",
+          "rule_pack_version": "2.0.0",
+          "source_reference": "No statutory authority; architecture demonstration only."
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "medium",
+      "service": "geometry",
+      "code": "GEO-003",
+      "field": "building.footprint_area_m2",
+      "recommendation": "Add footprint area or derive it from the BIM model."
+    },
+    {
+      "priority": "medium",
+      "service": "geometry",
+      "code": "GEO-007",
+      "field": "building.construction_year",
+      "recommendation": "Add the construction year or identify the source record."
+    },
+    {
+      "priority": "high",
+      "service": "energy",
+      "code": "ENE-001",
+      "field": "building.envelope.wall_u_value_w_m2k",
+      "recommendation": "Provide the proposed wall U-value and calculation reference."
+    },
+    {
+      "priority": "high",
+      "service": "energy",
+      "code": "ENE-002",
+      "field": "building.envelope.roof_u_value_w_m2k",
+      "recommendation": "Provide the proposed roof U-value and calculation reference."
+    },
+    {
+      "priority": "high",
+      "service": "energy",
+      "code": "ENE-003",
+      "field": "building.envelope.window_u_value_w_m2k",
+      "recommendation": "Provide the proposed window U-value."
+    },
+    {
+      "priority": "medium",
+      "service": "energy",
+      "code": "ENE-004",
+      "field": "building.envelope.glazing_ratio_percent",
+      "recommendation": "Add the ratio or derive it from façade geometry."
+    },
+    {
+      "priority": "high",
+      "service": "energy",
+      "code": "ENE-005",
+      "field": "building.energy_systems.heating_system",
+      "recommendation": "Describe the main heating generation and distribution system."
+    },
+    {
+      "priority": "medium",
+      "service": "energy",
+      "code": "ENE-006",
+      "field": "building.energy_systems.estimated_primary_energy_kwh_m2_year",
+      "recommendation": "Add the calculated indicator and calculation method."
+    },
+    {
+      "priority": "medium",
+      "service": "energy",
+      "code": "ENE-007",
+      "field": "building.energy_systems.ventilation_system",
+      "recommendation": "Describe the proposed natural or mechanical ventilation system."
+    },
+    {
+      "priority": "high",
+      "service": "fire_safety",
+      "code": "FIR-001",
+      "field": "building.fire_safety.occupancy_class",
+      "recommendation": "Provide the occupancy classification and basis."
+    },
+    {
+      "priority": "high",
+      "service": "fire_safety",
+      "code": "FIR-002",
+      "field": "building.fire_safety.evacuation_routes",
+      "recommendation": "Identify the proposed evacuation routes."
+    },
+    {
+      "priority": "medium",
+      "service": "fire_safety",
+      "code": "FIR-003",
+      "field": "building.fire_safety.fire_compartments",
+      "recommendation": "Add the number of compartments and drawing references."
+    },
+    {
+      "priority": "medium",
+      "service": "fire_safety",
+      "code": "FIR-004",
+      "field": "building.fire_safety.detection_system",
+      "recommendation": "State whether a detection system is proposed."
+    },
+    {
+      "priority": "medium",
+      "service": "fire_safety",
+      "code": "FIR-006",
+      "field": "building.fire_safety.evacuation_routes",
+      "recommendation": "Review the evacuation strategy with the fire-safety professional."
+    },
+    {
+      "priority": "medium",
+      "service": "fire_safety",
+      "code": "FIR-007",
+      "field": "documents",
+      "recommendation": "Register the fire-safety strategy or report."
+    },
+    {
+      "priority": "high",
+      "service": "documents",
+      "code": "DOC-001",
+      "field": "documents",
+      "recommendation": "Register the BIM model, reports, and drawings."
+    },
+    {
+      "priority": "medium",
+      "service": "documents",
+      "code": "DOC-002",
+      "field": "documents",
+      "recommendation": "Add an IFC model or explain the alternative structured format."
+    },
+    {
+      "priority": "medium",
+      "service": "documents",
+      "code": "DOC-003",
+      "field": "documents",
+      "recommendation": "Register the energy report using a clear name and reference."
+    },
+    {
+      "priority": "medium",
+      "service": "documents",
+      "code": "DOC-004",
+      "field": "documents",
+      "recommendation": "Register the fire-safety strategy or report."
+    }
+  ],
+  "audit_chain": [
+    {
+      "sequence": 1,
+      "timestamp_utc": "2026-07-18T15:28:22.237715+00:00",
+      "stage": "submission_validation",
+      "status": "completed",
+      "actor": "common-information-model",
+      "detail": "Submission accepted by the strict versioned Pydantic model.",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "de156906813a3becd5189c6d763eb55ab8a6149e38a2a236f0d81d81b5d4b57a"
+    },
+    {
+      "sequence": 2,
+      "timestamp_utc": "2026-07-18T15:28:22.237749+00:00",
+      "stage": "rule_pack_resolution",
+      "status": "completed",
+      "actor": "rule-pack-registry",
+      "detail": "Resolved demo-nl-information-quality-2026 version 2.0.0.",
+      "previous_hash": "de156906813a3becd5189c6d763eb55ab8a6149e38a2a236f0d81d81b5d4b57a",
+      "event_hash": "0f530566d1f0ce8af9e0593a0b8da4c938e60a082945b46a5dc3f48dd6a704fd"
+    },
+    {
+      "sequence": 3,
+      "timestamp_utc": "2026-07-18T15:28:22.237767+00:00",
+      "stage": "service:geometry",
+      "status": "warning",
+      "actor": "geometry-provider",
+      "detail": "7 configuration-driven checks executed by Geometry and spatial consistency v2.0.",
+      "previous_hash": "0f530566d1f0ce8af9e0593a0b8da4c938e60a082945b46a5dc3f48dd6a704fd",
+      "event_hash": "e44e09e3d3834b9eb9fceeaf6a433c60cbb5da6a2d89e8ecbc686e8d88d7dda6"
+    },
+    {
+      "sequence": 4,
+      "timestamp_utc": "2026-07-18T15:28:22.237780+00:00",
+      "stage": "service:energy",
+      "status": "fail",
+      "actor": "energy-provider",
+      "detail": "7 configuration-driven checks executed by Energy information completeness v2.0.",
+      "previous_hash": "e44e09e3d3834b9eb9fceeaf6a433c60cbb5da6a2d89e8ecbc686e8d88d7dda6",
+      "event_hash": "70515fbbfe47a71aaec5f7e4514df7e3712ae0831ec9a811acfd07a9121b4cb8"
+    },
+    {
+      "sequence": 5,
+      "timestamp_utc": "2026-07-18T15:28:22.237791+00:00",
+      "stage": "service:fire_safety",
+      "status": "fail",
+      "actor": "fire_safety-provider",
+      "detail": "7 configuration-driven checks executed by Fire-safety information completeness v2.0.",
+      "previous_hash": "70515fbbfe47a71aaec5f7e4514df7e3712ae0831ec9a811acfd07a9121b4cb8",
+      "event_hash": "dec58f450eeab0f246c02b605d79d78234d4ed4d5afeac14f64bcbf66c3ed421"
+    },
+    {
+      "sequence": 6,
+      "timestamp_utc": "2026-07-18T15:28:22.237803+00:00",
+      "stage": "service:documents",
+      "status": "fail",
+      "actor": "documents-provider",
+      "detail": "7 configuration-driven checks executed by Document package and exchange metadata v2.0.",
+      "previous_hash": "dec58f450eeab0f246c02b605d79d78234d4ed4d5afeac14f64bcbf66c3ed421",
+      "event_hash": "b6e020218f788345ed29b26be484be2e85f55c70665d839b305bb3dc019bbcfa"
+    },
+    {
+      "sequence": 7,
+      "timestamp_utc": "2026-07-18T15:28:22.237816+00:00",
+      "stage": "aggregation",
+      "status": "completed",
+      "actor": "results-aggregator",
+      "detail": "Service findings, provenance, scores, and recommendations were consolidated.",
+      "previous_hash": "b6e020218f788345ed29b26be484be2e85f55c70665d839b305bb3dc019bbcfa",
+      "event_hash": "38976cc43f8df5f50b1e42878bc4e1d6326de0fd4b4254cd32cca37e777055cf"
+    }
+  ],
+  "audit_chain_verified": true,
+  "scoring_note": "Illustrative metric: 100 minus 12 points per failure and 4 points per warning.",
+  "disclaimer": "These are illustrative information-quality rules and are not official Dutch building regulations or legal determinations."
+}

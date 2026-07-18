@@ -1,0 +1,40 @@
+flowchart TB
+    subgraph Business["Business Layer"]
+        A[Applicant / Designer]
+        M[Municipal Reviewer]
+        BP[Permit Assessment Process]
+        A --> BP --> M
+    end
+
+    subgraph Application["Application Layer"]
+        UI[Submission Portal]
+        VAL[Information Validation Service]
+        ORC[Workflow Orchestrator]
+        REG[Service Registry]
+        REP[Municipal Report Service]
+        UI --> VAL --> ORC --> REG
+        ORC --> REP
+    end
+
+    subgraph Data["Information Objects"]
+        SUB[(Permit Submission)]
+        RULE[(Rule Pack)]
+        FIND[(Service Findings)]
+        AUD[(Audit Chain)]
+    end
+
+    subgraph Technology["Technology Layer"]
+        API[FastAPI Runtime]
+        DB[(SQLite Repository)]
+        EXT[Independent Provider Endpoints]
+    end
+
+    A --> UI
+    M --> REP
+    VAL --> SUB
+    REG --> RULE
+    ORC --> FIND
+    REP --> AUD
+    ORC --> EXT
+    REP --> DB
+    UI --> API

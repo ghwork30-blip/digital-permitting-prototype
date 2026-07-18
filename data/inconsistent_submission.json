@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1",
+  "project_id": "OIVA-DEMO-003",
+  "submission_title": "Submission requiring information review",
+  "applicant": {
+    "organisation": "Inconsistent Studio",
+    "contact_name": "C. Designer",
+    "email": "designer@example.com"
+  },
+  "location": {
+    "municipality": "Eindhoven",
+    "address": "Contradiction Avenue 3",
+    "postal_code": "5611CC",
+    "country": "Netherlands",
+    "parcel_id": "EHV-DEMO-1003"
+  },
+  "building": {
+    "use_type": "residential",
+    "gross_floor_area_m2": 400,
+    "conditioned_floor_area_m2": 390,
+    "footprint_area_m2": 100,
+    "height_m": 36,
+    "storeys": 3,
+    "residential_units": 35,
+    "basement_storeys": 3,
+    "construction_year": 1970,
+    "envelope": {
+      "wall_u_value_w_m2k": 0.35,
+      "roof_u_value_w_m2k": 0.22,
+      "window_u_value_w_m2k": 1.6,
+      "glazing_ratio_percent": 55
+    },
+    "energy_systems": {
+      "heating_system": "gas boiler",
+      "renewable_systems": [],
+      "estimated_primary_energy_kwh_m2_year": 210
+    },
+    "fire_safety": {
+      "occupancy_class": "residential",
+      "evacuation_routes": 1,
+      "fire_compartments": 1,
+      "detection_system": true
+    }
+  },
+  "documents": [
+    {
+      "name": "Design drawings",
+      "document_type": "DWG",
+      "reference": "drawings/design.dwg",
+      "version": "1.0"
+    }
+  ],
+  "requested_checks": [
+    "geometry",
+    "energy",
+    "fire_safety",
+    "documents"
+  ]
+}

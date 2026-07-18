@@ -1,0 +1,29 @@
+{
+  "project_id": "OIVA-DEMO-001",
+  "generated_at_utc": "2026-07-18T14:34:34.680424+00:00",
+  "overall_status": "pass",
+  "services_requested": [
+    "geometry",
+    "energy",
+    "fire_safety"
+  ],
+  "service_results": [
+    {
+      "service": "geometry",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "service": "energy",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "service": "fire_safety",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "findings_count": 0,
+  "disclaimer": "Illustrative validation rules for research and portfolio purposes. This report is not an official legal or regulatory determination."
+}

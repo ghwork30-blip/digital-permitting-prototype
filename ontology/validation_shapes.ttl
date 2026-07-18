@@ -1,0 +1,35 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix permit: <https://example.org/permit#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+permit:BuildingShape
+    a sh:NodeShape ;
+    sh:targetClass permit:Building ;
+
+    sh:property [
+        sh:path permit:grossFloorArea ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path permit:conditionedFloorArea ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path permit:buildingHeight ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path permit:storeys ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+    ] .

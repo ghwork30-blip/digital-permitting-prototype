@@ -1,0 +1,11 @@
+@prefix permit: <https://example.org/permit#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/permit/OIVA-DEMO-001> a permit:PermitSubmission ;
+    permit:projectId "OIVA-DEMO-001" ;
+    permit:overallStatus "pass" ;
+    permit:rulePack "demo-nl-information-quality-2026" ;
+    permit:submissionHash "0062afe14804cb9334470ef925d3565b7ca98ee15cadb5e79f5b1c36d9a59316" ;
+    permit:grossFloorArea "1250.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    permit:conditionedFloorArea "980.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    permit:storeys "4"^^<http://www.w3.org/2001/XMLSchema#decimal> .

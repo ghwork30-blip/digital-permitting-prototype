@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<style>text{font-family:Arial,sans-serif;fill:#0f172a}.head{fill:#e0f2fe;stroke:#0369a1;stroke-width:2}.life{stroke:#64748b;stroke-dasharray:6 5}.msg{stroke:#334155;stroke-width:2}.label{font-size:13px}.h{font-size:15px;font-weight:bold}</style>
+<rect class="head" x="20" y="20" width="150" height="52" rx="8"/><text class="h" x="95" y="52" text-anchor="middle">Applicant</text>
+<rect class="head" x="225" y="20" width="150" height="52" rx="8"/><text class="h" x="300" y="52" text-anchor="middle">Interface</text>
+<rect class="head" x="430" y="20" width="150" height="52" rx="8"/><text class="h" x="505" y="52" text-anchor="middle">Validator</text>
+<rect class="head" x="635" y="20" width="170" height="52" rx="8"/><text class="h" x="720" y="52" text-anchor="middle">Orchestrator</text>
+<rect class="head" x="860" y="20" width="150" height="52" rx="8"/><text class="h" x="935" y="52" text-anchor="middle">Providers</text>
+<rect class="head" x="1040" y="20" width="145" height="52" rx="8"/><text class="h" x="1112" y="52" text-anchor="middle">Municipality</text>
+<line class="life" x1="95" y1="72" x2="95" y2="585"/><line class="life" x1="300" y1="72" x2="300" y2="585"/><line class="life" x1="505" y1="72" x2="505" y2="585"/><line class="life" x1="720" y1="72" x2="720" y2="585"/><line class="life" x1="935" y1="72" x2="935" y2="585"/><line class="life" x1="1112" y1="72" x2="1112" y2="585"/>
+<line class="msg" x1="95" y1="125" x2="300" y2="125"/><text class="label" x="198" y="116" text-anchor="middle">Submit versioned data</text>
+<line class="msg" x1="300" y1="195" x2="505" y2="195"/><text class="label" x="403" y="186" text-anchor="middle">Validate contract</text>
+<line class="msg" x1="505" y1="255" x2="300" y2="255"/><text class="label" x="403" y="246" text-anchor="middle">Accepted / errors</text>
+<line class="msg" x1="300" y1="325" x2="720" y2="325"/><text class="label" x="510" y="316" text-anchor="middle">Route requested services</text>
+<line class="msg" x1="720" y1="395" x2="935" y2="395"/><text class="label" x="828" y="386" text-anchor="middle">Shared submission contract</text>
+<line class="msg" x1="935" y1="455" x2="720" y2="455"/><text class="label" x="828" y="446" text-anchor="middle">Versioned findings</text>
+<line class="msg" x1="720" y1="515" x2="300" y2="515"/><text class="label" x="510" y="506" text-anchor="middle">Score + hash + audit trail</text>
+<line class="msg" x1="300" y1="565" x2="1112" y2="565"/><text class="label" x="706" y="556" text-anchor="middle">Traceable decision-support report</text>
+</svg>

@@ -1,0 +1,31 @@
+FEDERATED DIGITAL BUILDING-PERMIT PROTOTYPE — UNIFIED RELEASE
+
+This is the only project folder you need.
+
+FASTEST START
+1. Extract digital-permitting-prototype.zip.
+2. Open the digital-permitting-prototype folder.
+3. Double-click setup_windows.bat.
+4. Wait for installation to finish.
+5. Double-click run_app_windows.bat.
+6. Open http://localhost:8501 if the browser does not open automatically.
+
+API
+1. Double-click run_api_windows.bat.
+2. Open http://127.0.0.1:8000/docs.
+
+TESTS
+- Double-click run_tests_windows.bat.
+
+IMPORTANT
+Do not use:
+source .venv/bin/activate
+
+That command is for macOS and Linux.
+
+The Windows scripts call:
+.venv\Scripts\python.exe -m streamlit
+.venv\Scripts\python.exe -m pytest
+.venv\Scripts\python.exe -m uvicorn
+
+This avoids Windows PATH errors and does not require manual activation.

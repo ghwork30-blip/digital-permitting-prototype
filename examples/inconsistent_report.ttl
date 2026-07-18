@@ -1,0 +1,74 @@
+@prefix permit: <https://example.org/permit#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/permit/OIVA-DEMO-003> a permit:PermitSubmission ;
+    permit:projectId "OIVA-DEMO-003" ;
+    permit:overallStatus "warning" ;
+    permit:rulePack "demo-nl-information-quality-2026" ;
+    permit:submissionHash "a4a2036ebcf6bec1c13ba94241ad65ce554dbbc7f77a4c8fcc97e9fd33fc5ae4" ;
+    permit:grossFloorArea "400.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    permit:conditionedFloorArea "390.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    permit:storeys "3"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/GEO-002> a permit:Finding ;
+    permit:code "GEO-002" ;
+    permit:severity "warning" ;
+    permit:field "building.height_m" ;
+    permit:message "Average storey height exceeds 6.0 m." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/ENE-007> a permit:Finding ;
+    permit:code "ENE-007" ;
+    permit:severity "warning" ;
+    permit:field "building.energy_systems.ventilation_system" ;
+    permit:message "Ventilation-system information is missing." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/FIR-005> a permit:Finding ;
+    permit:code "FIR-005" ;
+    permit:severity "warning" ;
+    permit:field "building.fire_safety.sprinkler_system" ;
+    permit:message "Sprinkler information is missing for a building above 20 m." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/FIR-006> a permit:Finding ;
+    permit:code "FIR-006" ;
+    permit:severity "warning" ;
+    permit:field "building.fire_safety.evacuation_routes" ;
+    permit:message "A large residential submission reports fewer than 2 routes." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/FIR-007> a permit:Finding ;
+    permit:code "FIR-007" ;
+    permit:severity "warning" ;
+    permit:field "documents" ;
+    permit:message "No identifiable fire-safety strategy document is registered." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/DOC-002> a permit:Finding ;
+    permit:code "DOC-002" ;
+    permit:severity "warning" ;
+    permit:field "documents" ;
+    permit:message "No IFC document is listed." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/DOC-003> a permit:Finding ;
+    permit:code "DOC-003" ;
+    permit:severity "warning" ;
+    permit:field "documents" ;
+    permit:message "No identifiable energy report is registered." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/DOC-004> a permit:Finding ;
+    permit:code "DOC-004" ;
+    permit:severity "warning" ;
+    permit:field "documents" ;
+    permit:message "No identifiable fire-safety report is registered." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .
+
+<https://example.org/permit/OIVA-DEMO-003/finding/DOC-006> a permit:Finding ;
+    permit:code "DOC-006" ;
+    permit:severity "warning" ;
+    permit:field "documents.issued_by" ;
+    permit:message "One or more documents have no recorded issuer." ;
+    permit:belongsTo <https://example.org/permit/OIVA-DEMO-003> .

@@ -1,0 +1,11 @@
+flowchart LR
+    A[Applicant / BIM Author] -->|Versioned JSON or mapped IFC data| P[Federated Permitting Platform]
+    P --> G[Geometry Provider]
+    P --> E[Energy Information Provider]
+    P --> F[Fire-Safety Information Provider]
+    P --> D[Document Exchange Provider]
+    G --> P
+    E --> P
+    F --> P
+    D --> P
+    P -->|Traceable consolidated report| M[Municipal Reviewer]

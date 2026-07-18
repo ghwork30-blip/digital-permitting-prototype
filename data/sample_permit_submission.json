@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.1",
+  "project_id": "OIVA-DEMO-001",
+  "submission_title": "Residential renovation permit demonstration",
+  "submitted_at": "2026-07-18T10:00:00Z",
+  "applicant": {
+    "organisation": "Example Design Studio",
+    "contact_name": "A. Designer",
+    "email": "applicant@example.com"
+  },
+  "location": {
+    "municipality": "Eindhoven",
+    "address": "Example Street 10",
+    "postal_code": "5611AA",
+    "country": "Netherlands",
+    "parcel_id": "EHV-DEMO-1001",
+    "latitude": 51.4416,
+    "longitude": 5.4697
+  },
+  "building": {
+    "use_type": "residential",
+    "gross_floor_area_m2": 1250,
+    "conditioned_floor_area_m2": 980,
+    "footprint_area_m2": 340,
+    "height_m": 14.5,
+    "storeys": 4,
+    "residential_units": 18,
+    "basement_storeys": 1,
+    "construction_year": 1985,
+    "envelope": {
+      "wall_u_value_w_m2k": 0.25,
+      "roof_u_value_w_m2k": 0.18,
+      "window_u_value_w_m2k": 1.2,
+      "glazing_ratio_percent": 32
+    },
+    "energy_systems": {
+      "heating_system": "air-to-water heat pump",
+      "cooling_system": "none",
+      "ventilation_system": "mechanical ventilation with heat recovery",
+      "renewable_systems": [
+        "photovoltaics"
+      ],
+      "estimated_primary_energy_kwh_m2_year": 65
+    },
+    "fire_safety": {
+      "occupancy_class": "residential",
+      "evacuation_routes": 2,
+      "fire_compartments": 4,
+      "detection_system": true,
+      "sprinkler_system": false
+    }
+  },
+  "documents": [
+    {
+      "name": "BIM model",
+      "document_type": "IFC",
+      "reference": "model/OIVA-DEMO-001.ifc",
+      "version": "2.0",
+      "issued_by": "Example Design Studio"
+    },
+    {
+      "name": "Energy calculation report",
+      "document_type": "PDF",
+      "reference": "docs/energy-report.pdf",
+      "version": "1.0",
+      "issued_by": "Example Energy Consultant"
+    },
+    {
+      "name": "Fire safety strategy",
+      "document_type": "PDF",
+      "reference": "docs/fire-safety-report.pdf",
+      "version": "1.0",
+      "issued_by": "Example Fire Consultant"
+    }
+  ],
+  "requested_checks": [
+    "geometry",
+    "energy",
+    "fire_safety",
+    "documents"
+  ]
+}

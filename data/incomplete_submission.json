@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.1",
+  "project_id": "OIVA-DEMO-002",
+  "submission_title": "Incomplete residential submission",
+  "applicant": {
+    "organisation": "Incomplete Studio",
+    "contact_name": "B. Applicant",
+    "email": "person@example.com"
+  },
+  "location": {
+    "municipality": "Eindhoven",
+    "address": "Missing Data Lane 2",
+    "postal_code": "5611BB",
+    "country": "Netherlands"
+  },
+  "building": {
+    "use_type": "residential",
+    "gross_floor_area_m2": 800,
+    "conditioned_floor_area_m2": 750,
+    "height_m": 12,
+    "storeys": 4,
+    "residential_units": 24,
+    "basement_storeys": 0,
+    "envelope": {},
+    "energy_systems": {},
+    "fire_safety": {}
+  },
+  "documents": [],
+  "requested_checks": [
+    "geometry",
+    "energy",
+    "fire_safety",
+    "documents"
+  ]
+}
