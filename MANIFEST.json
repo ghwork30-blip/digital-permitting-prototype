@@ -1,12 +1,18 @@
 {
   "project": "digital-permitting-prototype",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "canonical_package": true,
-  "ui_design": "simplified-three-step-review",
+  "merged_feature_release": true,
+  "ui_design": "three-tab-complete-feature-interface",
   "top_level_tabs": [
     "Review",
     "Submission data",
     "Advanced tools"
+  ],
+  "report_schema_compatibility": [
+    "summary.findings",
+    "findings_count",
+    "derived from service_results"
   ],
   "automated_tests": 84,
   "files": [
@@ -27,8 +33,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 752,
-      "sha256": "42761bd240259acf879fe09b393dd7039a5319b7b0f9697ac89ac2ae4be56882"
+      "size_bytes": 1251,
+      "sha256": "b8c9ffc8b2bc14937b2319fcfa7ee3cd6ecbcd4d325846b50c999e6ba9c70722"
     },
     {
       "path": "Dockerfile",
@@ -42,8 +48,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 4663,
-      "sha256": "61bfd886002259d90697a099c0e777f86c7cebb7f6619076251ac27dcd4f6020"
+      "size_bytes": 5406,
+      "sha256": "aa2d87959c0d06c8bc533904d405ae0bc60c250344b7bd21a03d248713dcb434"
     },
     {
       "path": "START_HERE_WINDOWS.txt",
@@ -57,8 +63,8 @@
     },
     {
       "path": "app.py",
-      "size_bytes": 3382,
-      "sha256": "2c8ed59ac29e941776bd960ab576b2cfe77870eb5646f9d45f0e5aeab11584f1"
+      "size_bytes": 20998,
+      "sha256": "6a9ce81cb1c3a8383928c69c363f7847f7f098cceec9b94033cee5c0e5726747"
     },
     {
       "path": "audit/__init__.py",
@@ -78,7 +84,7 @@
     {
       "path": "contracts/openapi.json",
       "size_bytes": 27574,
-      "sha256": "f823a1d04e889d80c2df170a5db2115317c8c41f9951f6314680a33784477670"
+      "sha256": "0d849ba6db9c466a0a472ae7d7b6078a48b81b80f73d90c7db51f5e1fa0cda08"
     },
     {
       "path": "contracts/permit_submission.schema.json",
@@ -201,6 +207,11 @@
       "sha256": "b64eb62e8c922ed16385a1ee04118233340b8302f275e2ff8e13af0be5b3f380"
     },
     {
+      "path": "docs/version_merge_record.md",
+      "size_bytes": 1477,
+      "sha256": "6cae7d6425c6258937778c39d8abb46c8ee079bd762aba1fd6603358e01ff216"
+    },
+    {
       "path": "examples/incomplete_findings.csv",
       "size_bytes": 4749,
       "sha256": "1448e474e740671c70dbc67c8a8ebf0d23032823331e5e5a52e159b5f82d06a1"
@@ -317,8 +328,8 @@
     },
     {
       "path": "project_meta.py",
-      "size_bytes": 359,
-      "sha256": "32e738622d8bb2890d1bea2f4f579f2f67a407de9d5bea389312ec6d60eec085"
+      "size_bytes": 365,
+      "sha256": "492ef0b78cd2b154b0a11f780d2b99b1c572328998f97f5a4d076a7374b8b5c9"
     },
     {
       "path": "pyproject.toml",
@@ -438,7 +449,7 @@
     {
       "path": "tests/test_api.py",
       "size_bytes": 2053,
-      "sha256": "ad2bc96c46c410d2ffc9d2e4b5635320fa7619e9efcd1210b726ea5f2808e307"
+      "sha256": "984330112921115d887e68dbfb6ff0f1542449a2d5ef662e04ecc633db4a4a20"
     },
     {
       "path": "tests/test_audit.py",

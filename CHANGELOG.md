@@ -1,5 +1,15 @@
 # Changelog
 
+## Unified Release 1.0.1
+
+- restored the complete advanced feature set in a three-tab interface;
+- fixed compatibility with the current `report["summary"]["findings"]` schema;
+- retained fallbacks for earlier `findings_count` reports;
+- grouped reviewer-facing, submission-data, and technical evidence workflows;
+- preserved rule-pack inspection, IFC exchange, history, architecture,
+  API/CLI, governance, security, audit, and semantic exports;
+- verified the backend with all 84 automated tests.
+
 ## Unified Release 1.0.0
 
 This canonical release consolidates the earlier prototypes into one

@@ -3,7 +3,7 @@
   "info": {
     "title": "Federated Digital Building-Permit Prototype API",
     "description": "A single canonical portfolio project combining structured permit data, federated checking services, rule-pack provenance, auditability, interoperability, persistence, and semantic exchange.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "paths": {
     "/health": {

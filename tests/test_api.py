@@ -12,7 +12,7 @@ DATA = Path(__file__).parents[1] / "data"
 def test_health_endpoint():
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json()["version"] == "1.0.0"
+    assert response.json()["version"] == "1.0.1"
 
 
 def test_services_endpoint_returns_four():

@@ -1,6 +1,6 @@
 # Federated Digital Building-Permit Prototype
 
-**Canonical unified release: 1.0.0**
+**Canonical unified release: 1.0.1**
 
 This is the only project package you need. It combines all useful
 capabilities from the earlier prototypes into one maintained codebase.
@@ -11,6 +11,24 @@ municipal reviewers through a traceable federated architecture.
 
 > The 28 supplied rules are illustrative information-quality checks.
 > They are not official Dutch regulations or legal decisions.
+
+
+## Streamlit interface
+
+The unified interface keeps all capabilities while presenting only three
+top-level tabs:
+
+1. **Review** — human-readable submission summary, federated evaluation,
+   readiness and completeness indicators, prioritised recommendations,
+   provider findings, traceability, and four download formats.
+2. **Submission data** — raw JSON editing, strict Pydantic validation, and
+   generated JSON Schema.
+3. **Advanced tools** — service and rule registries, IFC adapter, SQLite
+   history, architecture diagrams, API/CLI instructions, governance, and
+   security evidence.
+
+The UI accepts the current report schema and includes compatibility fallbacks
+for earlier reports that used a top-level `findings_count` field.
 
 ## Retained capabilities
 
